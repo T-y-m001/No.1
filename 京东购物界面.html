@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>京东购物 - 2026正品低价</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideRight {
+      from { transform: translateX(-10px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .animate-slide-right {
+      animation: slideRight 0.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 flex justify-center py-10">
+<!-- APP Container -->
+<div class="w-[375px] h-[812px] bg-white border border-slate-200 rounded-[40px] shadow-2xl overflow-hidden relative flex flex-col">
+<!-- 顶部导航栏 (56px) -->
+<header class="h-[56px] w-full bg-gradient-to-r from-red-600 to-rose-500 flex items-center px-4 gap-3 shrink-0 z-50">
+<span class="iconify text-white text-2xl" data-icon="ri:menu-2-fill"></span>
+<div class="flex-1 h-9 bg-white/90 rounded-full flex items-center px-3 gap-2">
+<span class="iconify text-slate-400 text-lg" data-icon="ri:search-line"></span>
+<span class="text-slate-400 text-sm flex-1">2026春装新款 领券立减</span>
+<span class="iconify text-slate-400 text-lg" data-icon="ri:camera-line"></span>
+</div>
+<span class="iconify text-white text-2xl" data-icon="ri:message-3-line"></span>
+</header>
+<!-- 内容区 (676px) -->
+<main class="flex-1 overflow-y-auto hide-scrollbar bg-slate-100">
+<!-- 轮播图区域 -->
+<section class="h-44 bg-gradient-to-b from-red-600 to-slate-100 px-3 pt-2">
+<div class="w-full h-full rounded-xl overflow-hidden shadow-lg relative bg-white">
+<img alt="Promotion Banner Spring 2026" class="w-full h-full object-cover" id="img_1" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/6e79e6660fb0424b8b1f6ecfec1d0c3d.jpg"/>
+<div class="absolute bottom-2 right-2 flex gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-red-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
+</div>
+</div>
+</section>
+<!-- 快捷入口 (2排) -->
+<section class="grid grid-cols-5 gap-y-4 py-4 px-2 bg-white rounded-b-2xl shadow-sm">
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-red-500 text-3xl" data-icon="material-symbols:shopping-cart-outline"></span>
+<span class="text-xs text-slate-700">京东超市</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-orange-500 text-3xl" data-icon="material-symbols:electric-car"></span>
+<span class="text-xs text-slate-700">京东到家</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-blue-500 text-3xl" data-icon="material-symbols:app-shortcut"></span>
+<span class="text-xs text-slate-700">充值中心</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-rose-500 text-3xl" data-icon="material-symbols:card-giftcard"></span>
+<span class="text-xs text-slate-700">领券中心</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-emerald-500 text-3xl" data-icon="material-symbols:energy-savings-leaf"></span>
+<span class="text-xs text-slate-700">京东生鲜</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-red-600 text-3xl" data-icon="material-symbols:diamond"></span>
+<span class="text-xs text-slate-700">PLUS会员</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-yellow-500 text-3xl" data-icon="material-symbols:auction"></span>
+<span class="text-xs text-slate-700">京东拍卖</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-indigo-500 text-3xl" data-icon="material-symbols:airplanemode-active"></span>
+<span class="text-xs text-slate-700">机票酒店</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-cyan-500 text-3xl" data-icon="material-symbols:phone-android"></span>
+<span class="text-xs text-slate-700">二手转让</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="iconify text-red-400 text-3xl" data-icon="material-symbols:more-horiz"></span>
+<span class="text-xs text-slate-700">更多</span>
+</div>
+</section>
+<!-- 京东秒杀 -->
+<section class="mt-3 mx-3 bg-white rounded-xl p-3">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="text-red-600 font-bold text-lg">京东秒杀</span>
+<div class="flex items-center gap-1 text-[10px] text-white">
+<span class="bg-black px-1 rounded">16</span>
+<span class="text-black">:</span>
+<span class="bg-black px-1 rounded">00</span>
+<span class="text-black">:</span>
+<span class="bg-black px-1 rounded">点场</span>
+</div>
+</div>
+<span class="text-xs text-rose-500 flex items-center">更多秒杀 <span class="iconify" data-icon="ri:arrow-right-s-line"></span></span>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar">
+<div class="flex flex-col items-center min-w-[70px]">
+<div class="w-16 h-16 bg-slate-50 rounded-lg overflow-hidden">
+<img alt="Seckill Item" class="w-full h-full object-contain" id="img_2" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/1707bd3c26d2437a9510f8ab9e3fb6a0.jpg"/>
+</div>
+<span class="text-red-600 font-bold text-sm mt-1">¥299</span>
+<span class="text-[10px] text-slate-400 line-through">¥599</span>
+</div>
+<div class="flex flex-col items-center min-w-[70px]">
+<div class="w-16 h-16 bg-slate-50 rounded-lg overflow-hidden">
+<img alt="Seckill Item" class="w-full h-full object-contain" id="img_3" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/69351f1dbb874ae189abebd121d464b1.jpg"/>
+</div>
+<span class="text-red-600 font-bold text-sm mt-1">¥89</span>
+<span class="text-[10px] text-slate-400 line-through">¥149</span>
+</div>
+<div class="flex flex-col items-center min-w-[70px]">
+<div class="w-16 h-16 bg-slate-50 rounded-lg overflow-hidden">
+<img alt="Seckill Item" class="w-full h-full object-contain" id="img_4" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/de0c20f9a0e44283ae9a782010ea34f0.jpg"/>
+</div>
+<span class="text-red-600 font-bold text-sm mt-1">¥1299</span>
+<span class="text-[10px] text-slate-400 line-through">¥1999</span>
+</div>
+<div class="flex flex-col items-center min-w-[70px]">
+<div class="w-16 h-16 bg-slate-50 rounded-lg overflow-hidden">
+<img alt="Seckill Item" class="w-full h-full object-contain" id="img_5" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/40e37e4d8ef14cfd965597d838c4232e.jpg"/>
+</div>
+<span class="text-red-600 font-bold text-sm mt-1">¥45</span>
+<span class="text-[10px] text-slate-400 line-through">¥99</span>
+</div>
+</div>
+</section>
+<!-- 双列促销活动 -->
+<section class="mt-3 mx-3 grid grid-cols-2 gap-3">
+<div class="bg-gradient-to-br from-orange-50 to-amber-100 p-3 rounded-xl border border-orange-200">
+<div class="flex flex-col h-full">
+<span class="font-bold text-orange-800">排行榜</span>
+<span class="text-[10px] text-orange-600 mb-2">热销风向标</span>
+<div class="grid grid-cols-2 gap-2 mt-auto">
+<img alt="Rank 1" class="w-full h-14 bg-white rounded shadow-sm" id="img_6" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/bcfb862025834170af929401a48a4fc3.jpg"/>
+<img alt="Rank 2" class="w-full h-14 bg-white rounded shadow-sm" id="img_7" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/464d84b6068849ab90ccfe3a792bcdae.jpg"/>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-rose-50 to-pink-100 p-3 rounded-xl border border-pink-200">
+<div class="flex flex-col h-full">
+<span class="font-bold text-rose-800">新品汇</span>
+<span class="text-[10px] text-rose-600 mb-2">潮流抢先知</span>
+<div class="grid grid-cols-2 gap-2 mt-auto">
+<img alt="New Arrival" class="w-full h-14 bg-white rounded shadow-sm" id="img_8" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/1f412b725cfa4fa2a1b19dca80147c8a.jpg"/>
+<img alt="New Arrival" class="w-full h-14 bg-white rounded shadow-sm" id="img_9" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/8e6fa386d67e4fcc859b514c023c585e.jpg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 为你推荐 标题 -->
+<div class="flex items-center justify-center py-4 gap-2">
+<div class="w-8 h-[1px] bg-slate-300"></div>
+<span class="font-bold text-slate-800 text-sm">为您推荐</span>
+<div class="w-8 h-[1px] bg-slate-300"></div>
+</div>
+<!-- 商品列表 -->
+<section class="grid grid-cols-2 gap-2 px-3 pb-6">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="w-full aspect-square relative bg-slate-50">
+<img alt="Product Recommend" class="w-full h-full object-cover" id="img_10" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/fa882822026e403da6f2785ddf4e51fe.jpg"/>
+</div>
+<div class="p-2 space-y-1">
+<p class="text-xs text-slate-800 line-clamp-2 leading-tight">2026新款高性能笔记本电脑 极速办公 轻薄便携</p>
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="text-[9px] px-1 border border-red-500 text-red-500 rounded">京东超市</span>
+<span class="text-[9px] px-1 bg-red-100 text-red-600 rounded">满减</span>
+</div>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-[10px] text-red-600 font-bold">¥</span>
+<span class="text-lg text-red-600 font-bold">5499</span>
+</div>
+<p class="text-[10px] text-slate-400">1.2万+条评价</p>
+</div>
+</div>
+<div class="bg-white rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="w-full aspect-square relative bg-slate-50">
+<img alt="Product Recommend" class="w-full h-full object-cover" id="img_11" src="https://modao.cc/agent-py/media/generated_images/2026-02-02/bce74bdee8494ec1a761bfb77cbc628e.jpg"/>
+</div>
+<div class="p-2 space-y-1">
+<p class="text-xs text-slate-800 line-clamp-2 leading-tight">春季新款休闲运动鞋 透气防滑 男女同款</p>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-[10px] text-red-600 font-bold">¥</span>
+<span class="text-lg text-red-600 font-bold">329</span>
+</div>
+<p class="text-[10px] text-slate-400">98%好评</p>
+</div>
+</div>
+</section>
+</main>
+<!-- 底部导航栏 (80px) -->
+<footer class="h-[80px] w-full bg-white/95 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 shrink-0 z-50">
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="iconify text-2xl text-red-600" data-icon="ri:home-5-fill"></span>
+<span class="text-[10px] text-red-600 font-medium">首页</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="iconify text-2xl text-slate-400 group-hover:text-red-600" data-icon="ri:apps-2-line"></span>
+<span class="text-[10px] text-slate-500 group-hover:text-red-600">分类</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="iconify text-2xl text-slate-400 group-hover:text-red-600" data-icon="ri:compass-discover-line"></span>
+<span class="text-[10px] text-slate-500 group-hover:text-red-600">逛</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="iconify text-2xl text-slate-400 group-hover:text-red-600" data-icon="ri:shopping-cart-2-line"></span>
+<span class="text-[10px] text-slate-500 group-hover:text-red-600">购物车</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="iconify text-2xl text-slate-400 group-hover:text-red-600" data-icon="ri:user-3-line"></span>
+<span class="text-[10px] text-slate-500 group-hover:text-red-600">我的</span>
+</div>
+</footer>
+<!-- iOS Indicator -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-300 rounded-full"></div>
+</div>
+<script>
+    // 简单的交互动画
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Jingdong Mall Prototype Loaded - 2026 Edition');
+    });
+  </script>
+</body>
+</html>
